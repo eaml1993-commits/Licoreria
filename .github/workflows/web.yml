@@ -26,8 +26,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      # Usa el Chrome que ya trae el equipo de GitHub: evita descargar otro en cada cambio.
       - run: npm run test:e2e
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
 
   # Solo se ejecuta cuando GitHub Pages está activado (Settings, Pages, Source: GitHub Actions).
   publicar:
