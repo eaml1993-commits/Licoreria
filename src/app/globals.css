@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-negro: #141414;
+  --color-oro: #a88548;
+  --color-oro-claro: #d9bd88;
+  --color-oro-tinta: #76592a;
+  --color-crudo: #f7f5f0;
+  --color-lino: #e9e4d9;
+  --color-linea: #d3cbbb;
+  --color-verde: #1b2d26;
+  --color-verde-medio: #2f4a3f;
+  --color-gris: #5c574d;
+  --color-alerta: #96291c;
+  --color-blanco: #ffffff;
+  --color-transparent: transparent;
+  --font-serif: var(--fuente-serif), Georgia, serif;
+  --font-sans: var(--fuente-sans), "Century Gothic", sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-crudo text-negro font-sans text-[1.0625rem] leading-relaxed antialiased; }
+  h1, h2, h3 { @apply font-serif font-semibold leading-[1.08] text-balance; }
+  button, summary, select, label:has(input) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-oro); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-medium transition-colors disabled:opacity-60; }
+  .btn-negro { @apply bg-negro text-crudo hover:bg-verde-medio; }
+  .btn-oro { @apply bg-oro text-negro hover:bg-oro-claro; }
+  .btn-linea { @apply border border-negro/60 hover:bg-negro hover:text-crudo; }
+  .campo { @apply block w-full min-h-12 rounded-md border border-gris/60 bg-blanco px-3 py-2 text-base text-negro placeholder:text-gris/80 aria-invalid:border-alerta aria-invalid:border-2; }
+  .enlace { @apply underline decoration-oro decoration-2 underline-offset-4 hover:decoration-negro; }
+  .contenedor { @apply mx-auto w-full max-w-7xl px-4 sm:px-8; }
+}
+
+/* La cápsula del logotipo: borde negro y filete dorado interior. */
+@utility capsula {
+  border-radius: 999px;
+  border: 5px solid var(--color-negro);
+  box-shadow: inset 0 0 0 3px var(--color-oro), 0 0 0 1px var(--color-oro);
+}
+
+/* El aviso de "añadido" se retira solo; al recibir el foco se mantiene. */
+.aviso { animation: aviso 6s ease forwards; }
+.aviso:hover, .aviso:focus-within { animation-play-state: paused; }
+@keyframes aviso {
+  0% { transform: translateY(1rem); opacity: 0; }
+  5%, 92% { transform: none; opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .aviso { animation: aviso 6s step-end forwards !important; } }
